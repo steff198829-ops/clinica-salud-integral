@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reglas académicas para prototipo. En producción se recomienda roles por usuario.
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    match /pacientes/{id} {
+      allow read, create, update: if autenticado();
+      allow delete: if autenticado();
+    }
+
+    match /medicos/{id} {
+      allow read, create, update: if autenticado();
+      allow delete: if autenticado();
+    }
+
+    match /citas/{id} {
+      allow read, create, update: if autenticado();
+      allow delete: if autenticado();
+    }
+  }
+}
